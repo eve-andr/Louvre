@@ -1,0 +1,4 @@
+import data.json
+json.load()
+with open('data.json', 'r', encoding='utf-8') as f:
+    data = json.load(f)
