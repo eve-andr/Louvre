@@ -1,5 +1,5 @@
 detective = {
-    "name": nom,
+    "name":[],
     "chpitre": 1
     "score": 0
     "suspects_identifies": []
