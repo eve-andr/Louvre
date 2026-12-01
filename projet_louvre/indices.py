@@ -31,3 +31,15 @@ def _cibles(role, verite):
 
         if cible != None:
             implique.append(cible)
+
+    elif role == "empreinte_gants" or role == "chronologie_trou":
+        if coupable != None:
+            implique.append(coupable)
+
+    elif role == "extrait_camera":
+        if verite["type_affaire"] == "mise_en_scene":
+            if piegee != None:
+                implique.append(piegee)
+        else:
+            if coupable != None:
+                implique.append(coupable)
