@@ -7,3 +7,27 @@ def choisir_indices(type_affaire):
         L = ["I01", "I02", "I03", "I04", "I05", "I06", "I07"]
 
     return L
+
+from personnages import VISITEURS
+
+
+def _cibles(role, verite):
+    implique = []
+    innocente = []
+
+    coupable = verite["coupable_principal"]
+    complice = verite["complice"]
+    piegee = verite["innocente"]
+
+    codes_visiteurs = []
+    for visiteur in VISITEURS:
+        codes_visiteurs.append(visiteur[0])
+
+    if role == "contournement_alarme" or role == "temoignage_contradictoire":
+        if complice != None:
+            cible = complice
+        else:
+            cible = coupable
+
+        if cible != None:
+            implique.append(cible)
