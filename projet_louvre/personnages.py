@@ -8,3 +8,6 @@ def _lire_personnages(nom_fichier)
     return tuple(personnages)
 VISITEURS = _lire_personnages("visiteurs.json")
 EMPLOYES = _lire_personnages("employes.json")
+CODES = {}
+for code, nom, role in VISITEURS + EMPLOYES:
+    CODES[code] = nom
