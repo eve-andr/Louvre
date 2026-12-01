@@ -43,3 +43,17 @@ def _cibles(role, verite):
         else:
             if coupable != None:
                 implique.append(coupable)
+    elif role == "mise_en_scene":
+        if piegee != None:
+            implique.append(piegee)
+
+    elif role == "alibi_solide":
+        for code in codes_visiteurs:
+            if code != coupable and code != piegee:
+                innocente.append(code)
+
+    elif role == "faux_vol":
+        for code in codes_visiteurs:
+            innocente.append(code)
+
+    return implique, innocente
